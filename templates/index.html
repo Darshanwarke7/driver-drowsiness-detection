@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Driver Drowsiness Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>DROWSINESS<span>.detect</span></h1>
+    <div id="alert-badge" class="badge calibrating">CALIBRATING</div>
+  </header>
+
+  <main class="grid">
+    <section class="video-panel">
+      <img id="video" src="{{ url_for('video_feed') }}" alt="Live feed">
+      <div class="controls">
+        <button id="recalibrate">Recalibrate</button>
+        <span id="fps">FPS: --</span>
+      </div>
+    </section>
+
+    <section class="stats-panel">
+      <div class="stat-card">
+        <span class="label">EAR</span>
+        <span class="value" id="ear-val">--</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">MAR</span>
+        <span class="value" id="mar-val">--</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">PERCLOS</span>
+        <span class="value" id="perclos-val">--</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Blinks</span>
+        <span class="value" id="blink-val">--</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Yawns</span>
+        <span class="value" id="yawn-val">--</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Total Alerts</span>
+        <span class="value" id="alerts-val">--</span>
+      </div>
+    </section>
+
+    <section class="log-panel">
+      <h2>Recent Events</h2>
+      <table id="events-table">
+        <thead><tr><th>Time</th><th>Type</th><th>EAR</th><th>MAR</th><th>PERCLOS</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
